@@ -1,0 +1,22 @@
+=== Warp Divergence Benchmark ===
+N=4194304  threads=256  iters_per_branch=2000
+
+-- Experiment 1: structural divergence (branch on thread index) --
+
+kernel                                   time(ms)     slowdown
+-------------------------------------- ---------- ------------
+k_no_divergence   (warp-uniform)            0.431        1.00x
+k_full_divergence (50/50 split)             0.967        2.25x
+
+  Theoretical max slowdown for 50/50 split: 2.00x
+
+-- Experiment 2: same kernel, same code, different input layout --
+
+kernel                                   time(ms)     slowdown
+-------------------------------------- ---------- ------------
+k_data_divergence (blocky     -> no div)      0.502        1.00x
+k_data_divergence (interleaved-> 16/16 div)      0.923        1.84x
+
+  Same kernel, same code — divergence controlled by data layout.
+  Interleaved data forces every warp to serialize two branches.
+  In ML: token padding masks cause exactly this pattern.
