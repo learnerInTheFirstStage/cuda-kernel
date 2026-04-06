@@ -11,16 +11,8 @@ inline constexpr int   THREADS      = 256;
 inline constexpr int   ITERS        = 2000;   // enough to be compute-bound
 inline constexpr float PEAK_BW_GBS  = 504.0f; // RTX 4070 Ti
 
-// ── CUDA error checking — wrap every CUDA call in production code ─────────────
-#define CUDA_CHECK(call)                                                   \
-    do {                                                                   \
-        cudaError_t err = (call);                                          \
-        if (err != cudaSuccess) {                                          \
-            fprintf(stderr, "CUDA error at %s:%d — %s\n",                 \
-                    __FILE__, __LINE__, cudaGetErrorString(err));           \
-            exit(EXIT_FAILURE);                                            \
-        }                                                                  \
-    } while (0)
+// ── CUDA error checking    ─────────────
+#include "../common/cuda_helpers.cuh"
 
 // ── benchmark result ──────────────────────────────────────────────────────────
 struct BenchResult {
