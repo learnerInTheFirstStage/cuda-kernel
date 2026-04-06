@@ -1,0 +1,23 @@
+Device: NVIDIA GeForce RTX 4070 Ti  |  SM count: 60  |  Shared mem/SM: 100 KB
+Peak mem BW: 504 GB/s
+
+Grid: (128, 128)  Block: (32, 8)
+
+Correctness:
+  PASS [naive]
+  PASS [smem]
+  PASS [no_conflict]
+  PASS [copy]
+
+Bandwidth (matrix 4096x4096, 134 MB):
+  Kernel                               Time   Bandwidth
+  ------------------------------  ---------   ---------
+  copy (ceiling)                    0.394 ms    340.9 GB/s
+  naive                             0.735 ms    182.6 GB/s
+  smem (with conflicts)             0.350 ms    383.6 GB/s
+  no_conflict (padded)              0.424 ms    316.7 GB/s
+
+Efficiency vs copy ceiling:
+  naive        :  53.6%
+  smem         : 112.5%
+  no_conflict  :  92.9%
