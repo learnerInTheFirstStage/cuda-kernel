@@ -1,0 +1,28 @@
+Device : NVIDIA GeForce RTX 4070 Ti
+SMs    : 60  |  Shared mem/SM : 100 KB  |  L2 : 48 MB
+Peak BW: 504 GB/s
+
+Tile config : BM=128 BN=128 BK=16 TM=8 TN=8
+Threads/block: 256
+
+Correctness:
+  PASS [K3 reg_tile]
+  PASS [K4 vec4 fixed]
+
+Performance (N=4096):
+  Kernel                            Time       Throughput
+  ----------------------------  --------   --------------
+  K3 reg tiling                    9.613 ms   14.298 TFLOP/s  ( 35.8% of peak)
+  K4 vec4 (fixed)                 12.402 ms   11.082 TFLOP/s  ( 27.8% of peak)
+  cuBLAS SGEMM                     5.187 ms   26.498 TFLOP/s  ( 66.4% of peak)
+
+Speedup K4 vs K3   : 0.78×
+cuBLAS vs K4       : 2.39×
+K4 % of cuBLAS    : 41.8%
+
+--- Module 3 progression ---
+  K1 naive    :  ~2.0 TFLOP/s
+  K2 smem     :  ~2.7 TFLOP/s
+  K3 reg tile :  14.3 TFLOP/s
+  K4 vec4     :  11.1 TFLOP/s
+  cuBLAS      :  26.5 TFLOP/s
