@@ -1,0 +1,28 @@
+Device : NVIDIA GeForce RTX 4070 Ti
+SMs    : 60  |  Shared mem/SM : 100 KB  |  L2 : 48 MB
+Peak BW: 504 GB/s
+
+Matrix size : 4096 × 4096  (67 MB per matrix)
+Arithmetic intensity (theory): 683 FLOP/byte
+Roofline knee: 117 FLOP/byte  → GEMM is compute-bound
+
+Grid: (128, 128)  Block: (32, 32)
+
+Correctness:
+  PASS [naive vs cuBLAS]
+
+Performance (N=4096):
+  Kernel                              Time       Throughput
+  ----------------------------  ----------   --------------
+  K1 naive                        68.856 ms    1.996 TFLOP/s  (  5.0% of peak)
+  cuBLAS SGEMM                     5.456 ms   25.189 TFLOP/s  ( 63.1% of peak)
+
+K1 naive is 12.6× slower than cuBLAS
+
+Roofline analysis:
+  Peak compute          : 39.9 TFLOP/s
+  Peak bandwidth        : ~340 GB/s (measured)
+  Roofline knee         : 117 FLOP/byte
+  GEMM arith. intensity : 683 FLOP/byte  (compute-bound)
+  K1 effective AI       : ~0.25 FLOP/byte (memory-bound!)
+  → K1 wastes ~95% of potential compute

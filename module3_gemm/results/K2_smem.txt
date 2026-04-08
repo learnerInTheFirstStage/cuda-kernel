@@ -1,0 +1,21 @@
+Device : NVIDIA GeForce RTX 4070 Ti
+SMs    : 60  |  Shared mem/SM : 100 KB  |  L2 : 48 MB
+Peak BW: 504 GB/s
+
+Matrix : 4096×4096  |  Tile : 32×32  |  Tiles per dim : 128
+
+Correctness:
+  PASS [K1 naive]
+  PASS [K2 smem]
+
+Performance (N=4096):
+  Kernel                            Time       Throughput
+  ----------------------------  --------   --------------
+  K1 naive                        69.155 ms    1.987 TFLOP/s  (  5.0% of peak)
+  K2 smem tiling                  50.407 ms    2.727 TFLOP/s  (  6.8% of peak)
+  cuBLAS SGEMM                     5.091 ms   26.996 TFLOP/s  ( 67.7% of peak)
+
+Speedup K2 vs K1   : 1.4×
+cuBLAS vs K2       : 9.9×
+K2 arith. intensity: ~682.7 FLOP/byte  (theory: N/6 / TILE_SIZE × TILE_SIZE = 682.7)
+K2: 2.7 TFLOP/s only 1.4x of K1. Abvously the benefits of SMEM have been impired by occupancy
